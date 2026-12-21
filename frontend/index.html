@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find My Bus — College Transportation Intelligence</title>
+  <meta name="description" content="Every Journey. Every Bus. Always Connected. Simple, clear college bus tracking for parents and institutions." />
+  <meta name="theme-color" content="#6D28D9" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+
+  <link id="fmb-main-css" rel="stylesheet" href="./css/styles.css" />
+  <link id="fmb-favicon" rel="icon" type="image/png" href="./assets/logo.png" />
+  <script>
+    if (
+      window.location.protocol !== 'file:' &&
+      window.location.pathname.split('/').filter(Boolean).length >= 1 &&
+      window.location.pathname.endsWith('/') &&
+      !window.location.pathname.endsWith('/frontend/')
+    ) {
+      document.getElementById('fmb-main-css').setAttribute('href', '/css/styles.css');
+      document.getElementById('fmb-favicon').setAttribute('href', '/assets/logo.png');
+    }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Clean, Simple Sticky Navigation Bar -->
+  <header id="site-header" class="site-header" role="banner">
+    <div class="container nav-container">
+      <a href="/" data-link class="brand-link" aria-label="Find My Bus Home">
+        <span id="nav-logo-slot" class="brand-logo">
+          <img src="./assets/logo.png" alt="Find My Bus Logo" class="fmb-official-logo" width="40" height="40" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Find My Bus</span>
+          <span class="brand-sub">Transport Intelligence</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/" data-link class="nav-link">Home</a>
+        <a href="/parent-app" data-link class="nav-link">Parents</a>
+        <a href="/admin-platform" data-link class="nav-link">Admin</a>
+        <a href="/live-demo" data-link class="nav-link nav-link-live"><span class="nav-live-dot"></span>Live Demo</a>
+        <a href="/about" data-link class="nav-link">About</a>
+        <a href="/contact" data-link class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/request-quote" data-link class="btn btn-outline-purple btn-sm">Quote</a>
+        <a href="/request-demo" data-link class="btn btn-purple btn-sm">Request a Demo</a>
+      </div>
+
+      <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+      <nav class="mobile-nav-list" aria-label="Mobile navigation">
+        <a href="/" data-link class="mobile-nav-link">Home</a>
+        <a href="/features" data-link class="mobile-nav-link">Features</a>
+        <a href="/parent-app" data-link class="mobile-nav-link">Parent App</a>
+        <a href="/admin-platform" data-link class="mobile-nav-link">Admin Platform</a>
+        <a href="/live-demo" data-link class="mobile-nav-link">Live Demo</a>
+        <a href="/how-it-works" data-link class="mobile-nav-link">How It Works</a>
+        <a href="/faq" data-link class="mobile-nav-link">FAQ</a>
+        <a href="/about" data-link class="mobile-nav-link">About</a>
+        <a href="/contact" data-link class="mobile-nav-link">Contact</a>
+        <div class="mobile-nav-actions">
+          <a href="/request-demo" data-link class="btn btn-purple btn-block">Request a Demo</a>
+          <a href="/request-quote" data-link class="btn btn-outline-purple btn-block">Request a Quote</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-content" tabindex="-1"></main>
+
+  <!-- Simple, Clean Footer -->
+  <footer id="site-footer" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="/" data-link class="brand-link footer-brand">
+            <span id="footer-logo-slot" class="brand-logo">
+              <img src="./assets/logo.png" alt="Find My Bus Logo" class="fmb-official-logo" width="42" height="42" />
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">Find My Bus</span>
+              <span class="brand-sub">College Transportation Intelligence</span>
+            </span>
+          </a>
+          <p class="footer-tagline">Clearer for parents. Smarter for institutions.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/features" data-link>Features</a></li>
+            <li><a href="/parent-app" data-link>Parent App</a></li>
+            <li><a href="/admin-platform" data-link>Admin Platform</a></li>
+            <li><a href="/live-demo" data-link>Live Demo</a></li>
+            <li><a href="/how-it-works" data-link>How It Works</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="/about" data-link>About Us</a></li>
+            <li><a href="/faq" data-link>FAQ</a></li>
+            <li><a href="/contact" data-link>Contact</a></li>
+            <li><a href="/privacy-policy" data-link>Privacy Policy</a></li>
+            <li><a href="/terms" data-link>Terms &amp; Conditions</a></li>
+            <li><a href="/admin" data-link class="footer-admin-link">Admin Portal</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="footer-contact-list">
+            <li><a href="mailto:findmybus27@gmail.com">findmybus27@gmail.com</a></li>
+            <li><a href="tel:+916369669753">+91 6369669753</a></li>
+            <li class="footer-founders">Gokul Kannan M &amp; Gokul M</li>
+            <li class="footer-location">Thiruvallur, Tamil Nadu</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Find My Bus</p>
+        <p class="footer-disclaimer">Public map locations are simulated for demonstration. Fuel monitoring depends on compatible vehicle hardware.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+
+  <script>
+    if (window.location.protocol === 'file:') {
+      const main = document.getElementById('main-content');
+      if (main) {
+        main.innerHTML =
+          '<section style="padding:110px 20px;background:#F6F4FF;color:#141029;text-align:center;">' +
+          '<div style="max-width:560px;margin:0 auto;">' +
+          '<img src="./assets/logo.png" alt="Find My Bus" width="84" height="84" style="margin:0 auto 20px;border-radius:20px;" />' +
+          '<h1 style="font-size:1.9rem;font-weight:800;margin:0 0 12px;">Open via http://127.0.0.1:8000</h1>' +
+          '<p style="color:#5B5872;margin:0 0 24px;">Start the server to enjoy animations, live map, and forms.</p>' +
+          '<a href="http://127.0.0.1:8000" style="display:inline-block;padding:12px 24px;border-radius:999px;background:#6D28D9;color:#fff;font-weight:700;text-decoration:none;">Open App</a>' +
+          '</div></section>';
+      }
+    }
+  </script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
