@@ -167,7 +167,7 @@ export function initRequestDemoPage() {
     btn.textContent = "Submitting Request...";
 
     try {
-      const res = await fetch("/api/inquiries", {
+      const res = await fetch("https://find-my-bus-website.onrender.com/api/inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -388,7 +388,7 @@ export function initRequestQuotePage() {
     btn.textContent = "Submitting Quote Request...";
 
     try {
-      const res = await fetch("/api/inquiries", {
+      const res = await fetch("https://find-my-bus-website.onrender.com/api/inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

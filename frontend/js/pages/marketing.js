@@ -354,7 +354,7 @@ export function initContactPage() {
     btn.disabled = true;
     btn.textContent = "Sending...";
     try {
-      const res = await fetch("/api/inquiries", {
+      const res = await fetch("https://find-my-bus-website.onrender.com/api/inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
