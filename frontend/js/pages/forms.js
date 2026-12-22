@@ -394,7 +394,9 @@ export function initRequestQuotePage() {
         body: JSON.stringify(payload),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.detail || "Unable to submit quote request.");
+      if (!res.ok) throw new Error(Array.isArray(data.detail)
+  ? data.detail.map((e) => `${e.loc.at(-1)}: ${e.msg}`).join(", ")
+  : data.detail || "Unable to submit quote request.");
 
       form.classList.add("hidden");
       okBox.innerHTML = `
