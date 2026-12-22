@@ -1,0 +1,28 @@
+body { overflow-x: clip; }
+.cine { height: 650vh; background: #0b0a24; }
+.cine-stage { position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h)); overflow: hidden; }
+.cine canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cine-stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,6,20,.8), transparent 60%); pointer-events: none; }
+.cine-text, .cine-actions, .cine-bar, .cine-note { z-index: 1; }
+.cine-note { position: absolute; right: 16px; bottom: 14px; color: #fff; opacity: .7; }
+.cine-text { position: absolute; left: 6vw; bottom: 22%; max-width: min(560px, 88vw); opacity: 0; transform: translateY(24px); transition: .6s var(--ease); pointer-events: none; text-shadow: 0 2px 20px #000; }
+.cine-text.on { opacity: 1; transform: none; }
+.cine-text h1, .cine-text h2 { color: #fff; font-size: clamp(2.2rem, 6vw, 4.6rem); line-height: 1.05; margin-bottom: 14px; }
+.cine-text p { color: #ded9ff; font-size: 1.15rem; }
+.cine-actions { position: absolute; left: 6vw; bottom: 8%; }
+.cine-bar { position: absolute; left: 0; bottom: 0; width: 100%; height: 4px; background: var(--yellow); transform-origin: left; transform: scaleX(0); }
+
+/* Other pages: same night-sky style on the top banners, depth on cards */
+.page-hero, .inner-hero { background: radial-gradient(ellipse at 75% 0%, #4c1d95, #0b0a24 70%); padding-block: 96px; }
+.page-hero :is(h1, p), .inner-hero :is(h1, p) { color: #fff; }
+.story-card, .contact-detail-card { transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+.story-card:hover, .contact-detail-card:hover { transform: perspective(800px) rotateX(4deg) translateY(-6px); box-shadow: var(--shadow-lg); }
+
+.journey { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); max-width: 860px; margin: 32px auto; padding: 0 16px; text-align: center; }
+.journey-road { position: absolute; top: 30px; left: 17%; right: 17%; border-top: 3px dashed var(--violet); }
+.journey-dot { position: absolute; top: -9px; width: 15px; height: 15px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 5px rgba(250,204,21,.35); animation: ride 6s linear infinite; }
+.journey-step { position: relative; display: grid; justify-items: center; gap: 8px; font-weight: 600; }
+.journey-step b { width: 62px; height: 62px; display: grid; place-items: center; border-radius: 50%; background: var(--lavender-2); font-size: 28px; animation: pop 6s ease-in-out infinite; animation-delay: calc(var(--i) * 3s - 6s); }
+@keyframes ride { from { left: 0; } to { left: 100%; } }
+@keyframes pop { 0%, 20%, 100% { transform: none; } 8% { transform: scale(1.2) translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .journey-dot, .journey-step b { animation: none; } }

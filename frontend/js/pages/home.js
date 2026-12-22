@@ -6,6 +6,7 @@
 import { icon } from "../icons.js";
 import { FAQ_ITEMS } from "../data.js";
 import { initGpsWorkflow, renderGpsWorkflow } from "../components/gpsWorkflow.js";
+import { initCinema, renderCinema } from "./cinema.js";
 
 export function renderArchitectureDiagram() {
   const steps = [
@@ -50,6 +51,7 @@ export function renderFaqAccordion(items = FAQ_ITEMS) {
 
 export function renderHomePage() {
   return `
+    ${renderCinema()}
     <section class="gwf-home-section">
       <div class="container">
         ${renderGpsWorkflow({ includeHeroBar: true })}
@@ -78,5 +80,7 @@ export function renderHomePage() {
 
 export function initHomePage() {
   document.body.classList.remove("is-movie-home");
-  return initGpsWorkflow();
+  const stopCinema = initCinema();
+  const stopFlow = initGpsWorkflow();
+  return () => { stopCinema(); stopFlow?.(); };
 }

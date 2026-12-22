@@ -3,6 +3,7 @@
  */
 
 import { BRAND_LOGO_SVG } from "./icons.js";
+import { addJourney } from "./components/journey.js";
 import { initHomePage, renderHomePage } from "./pages/home.js";
 import {
   initContactPage,
@@ -50,8 +51,8 @@ let revealObserver = null;
 function mountBrandLogos() {
   const navSlot = document.getElementById("nav-logo-slot");
   const footerSlot = document.getElementById("footer-logo-slot");
-  if (navSlot) navSlot.innerHTML = BRAND_LOGO_SVG;
-  if (footerSlot) footerSlot.innerHTML = BRAND_LOGO_SVG;
+  if (navSlot) navSlot.innerHTML = `<img src="/assets/logo.png" alt="" width="42" height="42">`;
+  if (footerSlot) footerSlot.innerHTML = `<img src="/assets/logo.png" alt="" width="42" height="42">`;
 }
 
 function updateActiveLinks(path) {
@@ -149,6 +150,7 @@ function renderRoute(rawPath, { pushState = false, scrollTop = true } = {}) {
   if (scrollTop) window.scrollTo({ top: 0, behavior: "instant" });
 
   setupFaqAccordions(main);
+  addJourney(main, path);
   setupScrollReveals();
 
   // Wire smooth anchor scroll buttons inside page
